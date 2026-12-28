@@ -1,13 +1,13 @@
 {
-  "name": "ChordBook — Songwriter Tabs & Notes",
-  "short_name": "ChordBook",
-  "description": "Mobile-first songwriter notebook for chord charts, guitar tabs, lyrics, rhymes, Circle of Fifths, and voice drafts.",
+  "name": "unin — Songwriter Tabs & Notes",
+  "short_name": "unin",
+  "description": "Mobile-first songwriter notebook for chord charts, guitar tabs, drawing pad, clef notation, rhymes, Circle of Fifths, scales, and voice drafts.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#000000",
-  "theme_color": "#000000",
+  "theme_color": "#f472b6",
   "icons": [
     {
       "src": "./icons/icon-192.png",
