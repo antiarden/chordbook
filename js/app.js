@@ -706,7 +706,7 @@ function renderLibraryView() {
     <div class="library-page">
       <header class="library-header">
         <div class="library-brand">
-          <img class="brand-mark brand-logo-img" src="./icons/icon-192.png?v=17" alt="unin unicorn logo">
+          <img class="brand-mark brand-logo-img" src="./icons/icon-192.png?v=18" alt="unin unicorn logo">
           <div>
             <h1>unin</h1>
             <p>${state.songs.length} song${state.songs.length === 1 ? '' : 's'} · offline ready</p>
