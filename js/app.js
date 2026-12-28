@@ -47,14 +47,15 @@ import {
   getRecordingsForSong,
   putRecording,
   deleteRecording,
+  recordingToBlob,
   loadFolders,
   saveFolders,
   exportBackupJson,
   importBackupJson,
   triggerFileDownload,
-} from './storage.js?v=9';
+} from './storage.js?v=15';
 import { lookupRhymes } from './rhymes.js?v=9';
-import { DraftRecorder, describeMicError, extForMime, formatDuration } from './recorder.js?v=9';
+import { DraftRecorder, describeMicError, extForMime, formatDuration } from './recorder.js?v=15';
 import { SEED_SONGS } from './seed.js?v=14';
 import {
   STAFF_KEYS,
@@ -493,7 +494,7 @@ function cleanupRecAudioUrls() {
 async function refreshRecordingsMeta(songId) {
   try {
     const recs = await getRecordingsForSong(songId);
-    state.recordingsBySong[songId] = recs.map(({ blob, ...meta }) => meta);
+    state.recordingsBySong[songId] = recs.map(({ blob, data, ...meta }) => meta);
   } catch {
     // ignore
   }
@@ -503,9 +504,10 @@ async function openRecordingsSheet(songId) {
   cleanupRecAudioUrls();
   const recs = await getRecordingsForSong(songId).catch(() => []);
   const items = recs.map(r => {
-    const url = r.blob ? URL.createObjectURL(r.blob) : '';
+    const b = recordingToBlob(r);
+    const url = b ? URL.createObjectURL(b) : '';
     if (url) state.recAudioUrls.push(url);
-    return { ...r, _url: url };
+    return { ...r, _url: url, _size: b ? b.size : 0 };
   });
   state.sheet = { type: 'recordings', items };
   render();
@@ -565,7 +567,8 @@ async function stopRecording() {
     state.recLabel = `Draft take ${count}`;
   } else {
     state.recDockOpen = false;
-    state.recError = 'Recording captured no audio (0 bytes). Check your selected microphone input and volume in System Settings.';
+    const info = result ? ` (type: ${result.rawMime || result.mimeType}, chunks: ${result.chunkCount || 0})` : '';
+    state.recError = `Recording captured no audio (0 bytes)${info}. Check your microphone permissions/input and retry.`;
     await openRecordingsSheet(state.currentSongId);
     return;
   }
@@ -575,21 +578,33 @@ async function stopRecording() {
 async function savePendingRecording() {
   const song = getCurrentSong();
   if (!song || !state.recPending) return;
-  const rec = {
-    id: uid('rec'),
-    songId: song.id,
-    label: (state.recLabel || 'Voice draft').trim(),
-    mimeType: state.recPending.mimeType,
-    durationSec: state.recPending.durationSec,
-    blob: state.recPending.blob,
-    createdAt: Date.now(),
-  };
-  await putRecording(rec);
-  await refreshRecordingsMeta(song.id);
-  state.recPending = null;
-  state.recDockOpen = false;
-  toast('Saved voice draft');
-  render();
+  try {
+    const cleanMime = (state.recPending.mimeType || 'audio/mp4').split(';')[0].trim();
+    const data = await state.recPending.blob.arrayBuffer();
+    if (!data || data.byteLength === 0) {
+      throw new Error('Captured audio buffer is empty (0 bytes).');
+    }
+    const rec = {
+      id: uid('rec'),
+      songId: song.id,
+      label: (state.recLabel || 'Voice draft').trim(),
+      mimeType: cleanMime,
+      durationSec: state.recPending.durationSec,
+      data,
+      createdAt: Date.now(),
+    };
+    await putRecording(rec);
+    await refreshRecordingsMeta(song.id);
+    state.recPending = null;
+    state.recDockOpen = false;
+    state.recError = '';
+    toast('Saved voice draft');
+    render();
+  } catch (err) {
+    state.recDockOpen = false;
+    state.recError = `Could not save recording on this device (${err?.name || 'Error'}: ${err?.message || err}).`;
+    await openRecordingsSheet(song.id);
+  }
 }
 
 // ==================== RENDERING ====================
@@ -2454,15 +2469,7 @@ function bindBottomBarEvents(song) {
         await stopRecording();
         return;
       }
-      cleanupRecAudioUrls();
-      const recs = await getRecordingsForSong(song.id).catch(() => []);
-      const items = recs.map(r => {
-        const url = r.blob ? URL.createObjectURL(r.blob) : '';
-        if (url) state.recAudioUrls.push(url);
-        return { ...r, _url: url };
-      });
-      state.sheet = { type: 'recordings', items };
-      render();
+      await openRecordingsSheet(song.id);
     });
   }
 }
@@ -3175,9 +3182,10 @@ function bindSheetEvents() {
   document.querySelectorAll('[data-download-rec]').forEach(btn => {
     btn.addEventListener('click', () => {
       const rec = (state.sheet.items || []).find(r => r.id === btn.dataset.downloadRec);
-      if (!rec || !rec.blob) return;
+      const blob = recordingToBlob(rec);
+      if (!rec || !blob) return;
       const ext = extForMime(rec.mimeType);
-      triggerFileDownload(rec.blob, `${safeFileName(song.title)}-${safeFileName(rec.label)}.${ext}`, rec.mimeType);
+      triggerFileDownload(blob, `${safeFileName(song.title)}-${safeFileName(rec.label)}.${ext}`, rec.mimeType);
       toast('Downloading audio take');
     });
   });
