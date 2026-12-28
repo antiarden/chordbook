@@ -274,6 +274,7 @@ const THEMES = [
   { id: 'term_green', name: 'Terminal Green',  desc: 'CRT phosphor green',         swatch: 'linear-gradient(135deg,#040a04 55%,#39ff6a 55%)' },
   { id: 'term_amber', name: 'Terminal Amber',  desc: 'CRT warm amber',             swatch: 'linear-gradient(135deg,#0a0602 55%,#ffb000 55%)' },
   { id: 'win95',      name: 'Windows 95',      desc: 'Gray bevels + Notepad page', swatch: 'linear-gradient(135deg,#c0c0c0 45%,#000080 45%,#000080 72%,#fff 72%)' },
+  { id: 'unicorn',    name: 'Unicorn Notebook', desc: 'Pastel rainbow stationery', swatch: 'linear-gradient(135deg,#f472b6 0%,#a855f7 50%,#38bdf8 100%)' },
 ];
 
 const FONTS = [
@@ -308,6 +309,12 @@ const THEME_VARS = {
     '--text-dim': '#555555', '--chord': '#000080', '--chord-soft': 'rgba(0,0,128,0.14)',
     '--accent': '#000080', '--accent-ink': '#ffffff',
   },
+  unicorn: {
+    '--bg': '#fff6fc', '--bg-elev': '#ffffff', '--bg-elev-2': '#fdf0ff', '--bg-elev-3': '#f3e2ff',
+    '--border': '#d8b4fe', '--border-subtle': '#efd9ff', '--text': '#3b1d5e', '--text-muted': '#7c4d9c',
+    '--text-dim': '#a078bd', '--chord': '#c026d3', '--chord-soft': 'rgba(192,38,211,0.14)',
+    '--accent': '#c026d3', '--accent-ink': '#ffffff',
+  },
 };
 
 function applyLook() {
@@ -334,7 +341,7 @@ function applyLook() {
   }
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    const map = { default: '#000000', term_green: '#030b04', term_amber: '#0c0702', win95: '#008080' };
+    const map = { default: '#000000', term_green: '#030b04', term_amber: '#0c0702', win95: '#008080', unicorn: '#ffeaf7' };
     metaTheme.setAttribute('content', map[state.theme] || '#000000');
   }
 }
@@ -2329,7 +2336,7 @@ function bindSongEvents(song) {
       state.sketchEditTarget = { id, startLine: parseInt(sStr, 10), endLine: parseInt(eStr, 10) };
       state.sketchLabel = btn.dataset.sketchLabel || 'Tab Sketch';
       state.sketchGuide = btn.dataset.sketchGuide !== '0';
-      state.sketchColor = state.theme === 'win95' ? '#111111' : (state.theme === 'term_green' ? '#39ff6a' : state.theme === 'term_amber' ? '#ffb000' : '#f2c94c');
+      state.sketchColor = state.theme === 'win95' ? '#111111' : (state.theme === 'unicorn' ? '#c026d3' : (state.theme === 'term_green' ? '#39ff6a' : state.theme === 'term_amber' ? '#ffb000' : '#f2c94c'));
       state.sketchEraser = false;
       state.sketchInitialData = (song.sketches && song.sketches[id]) || null;
       state.sheet = { type: 'insert', tab: 'sketch' };
@@ -2436,7 +2443,7 @@ function bindBottomBarEvents(song) {
       state.staffItems = [];
       state.sketchLabel = 'Tab Sketch';
       state.sketchGuide = true;
-      state.sketchColor = state.theme === 'win95' ? '#111111' : (state.theme === 'term_green' ? '#39ff6a' : state.theme === 'term_amber' ? '#ffb000' : '#f2c94c');
+      state.sketchColor = state.theme === 'win95' ? '#111111' : (state.theme === 'unicorn' ? '#c026d3' : (state.theme === 'term_green' ? '#39ff6a' : state.theme === 'term_amber' ? '#ffb000' : '#f2c94c'));
       state.sketchEraser = false;
       state.sketchInitialData = null;
       state.sheet = { type: 'insert', tab: 'guitar_tab' };
