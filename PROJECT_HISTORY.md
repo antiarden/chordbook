@@ -1,6 +1,6 @@
-# ChordBook — Project History
+# unin — Project History
 
-A concise record of how **ChordBook** was designed, built, and refined.
+A concise record of how **unin** was designed, built, and refined.
 
 ## Design Direction (from mockup)
 - **Target:** Mobile-first offline Progressive Web App (PWA) for singer-songwriters using both iOS and Android (guitar, vocals, keyboard — prioritizing rhythm & lead guitar).
