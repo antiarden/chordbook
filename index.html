@@ -7,14 +7,14 @@
   <meta name="description" content="Mobile-first songwriter notebook for chord charts, guitar tabs, lyrics, rhymes, Circle of Fifths, and voice drafts.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="ChordBook">
+  <meta name="apple-mobile-web-app-title" content="unin">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>ChordBook — Songwriter Tabs & Notes</title>
+  <title>unin — Songwriter Tabs & Notes</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./css/styles.css?v=16">
-  <link rel="stylesheet" href="./css/themes.css?v=16">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png?v=17">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=17">
+  <link rel="stylesheet" href="./css/styles.css?v=17">
+  <link rel="stylesheet" href="./css/themes.css?v=17">
   <script>
     // Apply saved theme/font immediately before first paint
     try {
@@ -28,7 +28,7 @@
       var el = document.getElementById('app');
       if (!el || el.children.length > 0) return;
       el.innerHTML = '<div style="padding:24px;font-family:monospace;color:#f87171;background:#000;min-height:100vh;">'
-        + '<h2 style="color:#f2c94c;margin-top:0">ChordBook failed to load</h2>'
+        + '<h2 style="color:#f2c94c;margin-top:0">unin failed to load</h2>'
         + '<pre style="white-space:pre-wrap;font-size:12px;">' + String(msg) + '</pre>'
         + '<button onclick="try{var d=Promise.resolve();if(window.caches){d=caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))})}d.then(function(){if(navigator.serviceWorker){return navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))})}}).finally(function(){location.replace(location.pathname+\'?fresh=\'+Date.now())})}catch(e){location.replace(location.pathname+\'?fresh=\'+Date.now())}" '
         + 'style="margin-top:12px;padding:10px 16px;background:#f2c94c;color:#000;border:none;border-radius:8px;font-weight:700;cursor:pointer;">Clear Cache & Reload</button></div>';
@@ -52,6 +52,6 @@
   <!-- Hidden file inputs for imports -->
   <input id="import-file-input" type="file" accept=".json,.cho,.chordpro,.txt" hidden>
 
-  <script type="module" src="./js/app.js?v=16"></script>
+  <script type="module" src="./js/app.js?v=17"></script>
 </body>
 </html>
