@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chordbook-v16';
+const CACHE_NAME = 'unin-v17';
 const APP_SHELL = [
   './',
   './index.html',
