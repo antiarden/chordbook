@@ -171,7 +171,7 @@ export function saveFolders(folders) {
 
 export async function exportBackupJson(songs, folders = []) {
   const payload = {
-    app: 'ChordBook',
+    app: 'unin',
     version: 2,
     exportedAt: new Date().toISOString(),
     folders,
