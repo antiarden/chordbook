@@ -229,27 +229,33 @@ export class DraftRecorder {
 
       const mr = this.mediaRecorder;
       const durationSec = Math.max(1, Math.round((Date.now() - this.startedAt) / 1000));
-      const actualMime = mr.mimeType || this.mimeType || (isSafariLike() ? 'audio/mp4' : 'audio/webm');
+      const rawMime = mr.mimeType || this.mimeType || (isSafariLike() ? 'audio/mp4' : 'audio/webm');
+      // Strip ;codecs=... so iOS Safari <audio> always accepts the Blob MIME type
+      const actualMime = rawMime.split(';')[0].trim() || (isSafariLike() ? 'audio/mp4' : 'audio/webm');
       let finished = false;
+      let safetyTimer = null;
 
       const finish = () => {
         if (finished) return;
         finished = true;
+        if (safetyTimer) clearTimeout(safetyTimer);
         const blob = new Blob(this.chunks, { type: actualMime });
+        const chunkCount = this.chunks.length;
         this.cleanup();
-        resolve({ blob, mimeType: actualMime, durationSec });
+        resolve({ blob, mimeType: actualMime, rawMime, chunkCount, durationSec });
       };
 
       mr.onstop = finish;
       this.isRecording = false;
 
       try {
-        if (mr.state === 'recording' && typeof mr.requestData === 'function') {
+        // Avoid calling requestData() right before stop() on Safari (causes empty/truncated mp4 chunks)
+        if (!isSafariLike() && mr.state === 'recording' && typeof mr.requestData === 'function') {
           try { mr.requestData(); } catch { /* ignore */ }
         }
         mr.stop();
         // Safety timeout in case a WebKit build fails to fire onstop
-        setTimeout(finish, 1200);
+        safetyTimer = setTimeout(finish, 2500);
       } catch {
         finish();
       }
