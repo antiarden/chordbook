@@ -1004,6 +1004,17 @@ button {
   font-size: 15px;
 }
 
+.brand-logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  padding: 0;
+  background: transparent;
+  box-shadow: 0 2px 10px rgba(244, 114, 182, 0.35);
+}
+
 .library-brand h1 {
   margin: 0;
   font-size: 21px;
