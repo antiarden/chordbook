@@ -706,9 +706,9 @@ function renderLibraryView() {
     <div class="library-page">
       <header class="library-header">
         <div class="library-brand">
-          <div class="brand-mark">CB</div>
+          <img class="brand-mark brand-logo-img" src="./icons/icon-192.png?v=17" alt="unin unicorn logo">
           <div>
-            <h1>ChordBook</h1>
+            <h1>unin</h1>
             <p>${state.songs.length} song${state.songs.length === 1 ? '' : 's'} · offline ready</p>
           </div>
         </div>
@@ -2173,7 +2173,7 @@ function bindLibraryEvents() {
   if (expBtn) {
     expBtn.addEventListener('click', async () => {
       const json = await exportBackupJson(state.songs, state.folders);
-      triggerFileDownload(json, `chordbook-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      triggerFileDownload(json, `unin-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
       toast('Exported backup JSON');
     });
   }
