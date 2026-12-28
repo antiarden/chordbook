@@ -1,0 +1,443 @@
+/* Dedicated retro themes & font overrides (loaded after styles.css) */
+
+/* ==================== FONTS ==================== */
+
+html[data-font="mono"],
+body[data-font="mono"] {
+  --font-sans: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+html[data-font="dyslexic"],
+body[data-font="dyslexic"] {
+  --font-sans: 'OpenDyslexic', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[data-font="serif"],
+body[data-font="serif"] {
+  --font-sans: 'Iowan Old Style', Georgia, Cambria, 'Times New Roman', serif;
+}
+
+html[data-font="dyslexic"] .lyric-slot,
+html[data-font="dyslexic"] .sheet,
+html[data-font="dyslexic"] .song-card {
+  letter-spacing: 0.02em;
+}
+
+/* ==================== TERMINAL GREEN ==================== */
+
+html[data-theme="term_green"],
+body[data-theme="term_green"] {
+  color-scheme: dark;
+  --bg: #030b04;
+  --bg-elev: #071608;
+  --bg-elev-2: #0c240e;
+  --bg-elev-3: #123615;
+  --border: #25a344;
+  --border-subtle: #145424;
+  --text: #b7ffca;
+  --text-muted: #56cf74;
+  --text-dim: #36874a;
+  --chord: #39ff6a;
+  --chord-soft: rgba(57, 255, 106, 0.18);
+  --accent: #39ff6a;
+  --accent-ink: #021205;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+}
+
+html[data-theme="term_green"] body,
+html[data-theme="term_green"] .app-root,
+html[data-theme="term_green"] .song-page,
+html[data-theme="term_green"] .library-page {
+  background-color: #030b04 !important;
+  color: #b7ffca !important;
+}
+
+html[data-theme="term_green"] body,
+html[data-theme="term_amber"] body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.25) 2px,
+    rgba(0, 0, 0, 0.25) 4px
+  );
+}
+
+html[data-theme="term_green"] .top-bar,
+html[data-theme="term_green"] .bottom-bar,
+html[data-theme="term_green"] .sheet,
+html[data-theme="term_green"] .sheet-body,
+html[data-theme="term_green"] .recorder-dock {
+  background-color: #061407 !important;
+  border-color: #25a344 !important;
+  border-radius: 2px !important;
+}
+
+html[data-theme="term_green"] .tab-block,
+html[data-theme="term_green"] .tab-block-head,
+html[data-theme="term_green"] .song-card,
+html[data-theme="term_green"] .prog-card,
+html[data-theme="term_green"] .menu-row,
+html[data-theme="term_green"] .diatonic-card,
+html[data-theme="term_green"] .rec-item,
+html[data-theme="term_green"] .hist-item,
+html[data-theme="term_green"] .picker-preview-row,
+html[data-theme="term_green"] .muted-note,
+html[data-theme="term_green"] .sheet-comment,
+html[data-theme="term_green"] .diff-box,
+html[data-theme="term_green"] .raw-textarea,
+html[data-theme="term_green"] .text-input,
+html[data-theme="term_green"] .text-area,
+html[data-theme="term_green"] .library-search,
+html[data-theme="term_green"] .fretboard-scroll,
+html[data-theme="term_green"] .finder-match-card,
+html[data-theme="term_green"] .scale-card,
+html[data-theme="term_green"] .voicing-card,
+html[data-theme="term_green"] .theme-card {
+  background-color: #081a0a !important;
+  border-color: #25a344 !important;
+  color: #b7ffca !important;
+  border-radius: 2px !important;
+}
+
+html[data-theme="term_green"] .chord-diary {
+  background: #061407 !important;
+  border: 1px solid #39ff6a !important;
+  box-shadow: 0 0 14px rgba(57, 255, 106, 0.16);
+}
+
+html[data-theme="term_green"] .chord-diary svg,
+html[data-theme="term_green"] .picker-white-box svg,
+html[data-theme="term_green"] .popover-card svg,
+html[data-theme="term_green"] .voicing-white svg {
+  filter: invert(1) hue-rotate(85deg) saturate(1.5);
+}
+
+html[data-theme="term_green"] .voicing-white,
+html[data-theme="term_amber"] .voicing-white,
+html[data-theme="term_green"] .picker-white-box,
+html[data-theme="term_amber"] .picker-white-box {
+  background: transparent !important;
+}
+
+/* ==================== TERMINAL AMBER ==================== */
+
+html[data-theme="term_amber"],
+body[data-theme="term_amber"] {
+  color-scheme: dark;
+  --bg: #0c0702;
+  --bg-elev: #170e04;
+  --bg-elev-2: #241606;
+  --bg-elev-3: #362209;
+  --border: #996419;
+  --border-subtle: #593a0f;
+  --text: #ffe3ab;
+  --text-muted: #d99b38;
+  --text-dim: #94651f;
+  --chord: #ffb000;
+  --chord-soft: rgba(255, 176, 0, 0.2);
+  --accent: #ffb000;
+  --accent-ink: #1a0d00;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+}
+
+html[data-theme="term_amber"] body,
+html[data-theme="term_amber"] .app-root,
+html[data-theme="term_amber"] .song-page,
+html[data-theme="term_amber"] .library-page {
+  background-color: #0c0702 !important;
+  color: #ffe3ab !important;
+}
+
+html[data-theme="term_amber"] .top-bar,
+html[data-theme="term_amber"] .bottom-bar,
+html[data-theme="term_amber"] .sheet,
+html[data-theme="term_amber"] .sheet-body,
+html[data-theme="term_amber"] .recorder-dock {
+  background-color: #140c03 !important;
+  border-color: #996419 !important;
+  border-radius: 2px !important;
+}
+
+html[data-theme="term_amber"] .tab-block,
+html[data-theme="term_amber"] .tab-block-head,
+html[data-theme="term_amber"] .song-card,
+html[data-theme="term_amber"] .prog-card,
+html[data-theme="term_amber"] .menu-row,
+html[data-theme="term_amber"] .diatonic-card,
+html[data-theme="term_amber"] .rec-item,
+html[data-theme="term_amber"] .hist-item,
+html[data-theme="term_amber"] .picker-preview-row,
+html[data-theme="term_amber"] .muted-note,
+html[data-theme="term_amber"] .sheet-comment,
+html[data-theme="term_amber"] .diff-box,
+html[data-theme="term_amber"] .raw-textarea,
+html[data-theme="term_amber"] .text-input,
+html[data-theme="term_amber"] .text-area,
+html[data-theme="term_amber"] .library-search,
+html[data-theme="term_amber"] .fretboard-scroll,
+html[data-theme="term_amber"] .finder-match-card,
+html[data-theme="term_amber"] .scale-card,
+html[data-theme="term_amber"] .voicing-card,
+html[data-theme="term_amber"] .theme-card {
+  background-color: #1a1004 !important;
+  border-color: #996419 !important;
+  color: #ffe3ab !important;
+  border-radius: 2px !important;
+}
+
+html[data-theme="term_amber"] .chord-diary {
+  background: #140c03 !important;
+  border: 1px solid #ffb000 !important;
+  box-shadow: 0 0 14px rgba(255, 176, 0, 0.16);
+}
+
+html[data-theme="term_amber"] .chord-diary svg,
+html[data-theme="term_amber"] .picker-white-box svg,
+html[data-theme="term_amber"] .popover-card svg,
+html[data-theme="term_amber"] .voicing-white svg {
+  filter: invert(1) sepia(1) saturate(3.2) hue-rotate(-5deg);
+}
+
+/* ==================== WINDOWS 95 ==================== */
+
+html[data-theme="win95"],
+body[data-theme="win95"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-elev: #c0c0c0;
+  --bg-elev-2: #c0c0c0;
+  --bg-elev-3: #dfdfdf;
+  --border: #808080;
+  --border-subtle: #a8a8a8;
+  --text: #000000;
+  --text-muted: #333333;
+  --text-dim: #555555;
+  --chord: #000080;
+  --chord-soft: rgba(0, 0, 128, 0.14);
+  --accent: #000080;
+  --accent-ink: #ffffff;
+  --danger: #aa0000;
+  --danger-bg: rgba(170, 0, 0, 0.12);
+  --success: #006600;
+  --success-bg: rgba(0, 128, 0, 0.14);
+  --card-white: #ffffff;
+  --card-ink: #000000;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+}
+
+html[data-theme="win95"] body {
+  background: #008080 !important;
+  background-image: none !important;
+}
+
+html[data-theme="win95"] .app-root,
+html[data-theme="win95"] .song-page {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-left: 2px solid #dfdfdf;
+  border-right: 2px solid #404040;
+}
+
+html[data-theme="win95"] .library-page {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+}
+
+html[data-theme="win95"] .top-bar {
+  background: #c0c0c0 !important;
+  border-bottom: 2px solid #808080 !important;
+  box-shadow: inset 1px 1px #ffffff;
+}
+
+html[data-theme="win95"] .top-bar-row {
+  background: #000080 !important;
+  color: #ffffff !important;
+  padding: 3px 5px;
+}
+
+html[data-theme="win95"] .top-bar-row .icon-btn {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #404040 !important;
+  border-bottom: 2px solid #404040 !important;
+  border-radius: 0 !important;
+  width: 28px;
+  height: 28px;
+}
+
+html[data-theme="win95"] .top-title-input {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+html[data-theme="win95"] .play-mode-btn,
+html[data-theme="win95"] .edit-mode-pill,
+html[data-theme="win95"] .meta-pill,
+html[data-theme="win95"] .btn-secondary,
+html[data-theme="win95"] .chip,
+html[data-theme="win95"] .folder-pill,
+html[data-theme="win95"] .status-tab,
+html[data-theme="win95"] .seg-tab,
+html[data-theme="win95"] .bottom-btn,
+html[data-theme="win95"] .fab-new {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #404040 !important;
+  border-bottom: 2px solid #404040 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="win95"] .play-mode-btn.active,
+html[data-theme="win95"] .edit-mode-pill.active,
+html[data-theme="win95"] .chip.active,
+html[data-theme="win95"] .folder-pill.active,
+html[data-theme="win95"] .status-tab.active,
+html[data-theme="win95"] .seg-tab.active,
+html[data-theme="win95"] .bottom-btn.active,
+html[data-theme="win95"] .btn-primary {
+  background: #000080 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+  border-top: 2px solid #404040 !important;
+  border-left: 2px solid #404040 !important;
+  border-right: 2px solid #ffffff !important;
+  border-bottom: 2px solid #ffffff !important;
+}
+
+html[data-theme="win95"] .chord-diary-wrap {
+  background: #c0c0c0 !important;
+  border-bottom: 2px solid #808080 !important;
+}
+
+html[data-theme="win95"] .bottom-bar {
+  background: #c0c0c0 !important;
+  border-top: 2px solid #ffffff !important;
+  gap: 3px;
+  padding: 4px;
+}
+
+html[data-theme="win95"] .sheet,
+html[data-theme="win95"] .sheet-body {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #404040 !important;
+  border-bottom: 2px solid #404040 !important;
+}
+
+html[data-theme="win95"] .sheet-header {
+  background: #000080 !important;
+  color: #ffffff !important;
+  margin: 2px;
+  padding: 6px 10px;
+}
+
+html[data-theme="win95"] .sheet-header .sheet-subtitle {
+  color: #dfdfdf !important;
+}
+
+html[data-theme="win95"] .sheet-header .icon-btn {
+  background: #c0c0c0 !important;
+  color: #000000 !important;
+  width: 24px;
+  height: 24px;
+  border-radius: 0 !important;
+  border-top: 2px solid #ffffff !important;
+  border-left: 2px solid #ffffff !important;
+  border-right: 2px solid #404040 !important;
+  border-bottom: 2px solid #404040 !important;
+}
+
+html[data-theme="win95"] .sheet-handle {
+  display: none !important;
+}
+
+html[data-theme="win95"] .tab-block,
+html[data-theme="win95"] .song-card,
+html[data-theme="win95"] .prog-card,
+html[data-theme="win95"] .menu-row,
+html[data-theme="win95"] .diatonic-card,
+html[data-theme="win95"] .rec-item,
+html[data-theme="win95"] .hist-item,
+html[data-theme="win95"] .picker-preview-row,
+html[data-theme="win95"] .muted-note,
+html[data-theme="win95"] .sheet-comment,
+html[data-theme="win95"] .diff-box,
+html[data-theme="win95"] .raw-textarea,
+html[data-theme="win95"] .text-input,
+html[data-theme="win95"] .text-area,
+html[data-theme="win95"] .library-search,
+html[data-theme="win95"] .fretboard-scroll,
+html[data-theme="win95"] .finder-match-card,
+html[data-theme="win95"] .scale-card,
+html[data-theme="win95"] .voicing-card,
+html[data-theme="win95"] .theme-card {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-radius: 0 !important;
+  border-top: 2px solid #808080 !important;
+  border-left: 2px solid #808080 !important;
+  border-right: 2px solid #dfdfdf !important;
+  border-bottom: 2px solid #dfdfdf !important;
+}
+
+html[data-theme="win95"] .word-token .chord-slot,
+html[data-theme="win95"] .word-token .chord-btn,
+html[data-theme="win95"] .diatonic-card .name,
+html[data-theme="win95"] .chip.chord,
+html[data-theme="win95"] .tiny-chord-chip {
+  color: #800000 !important;
+}
+
+html[data-theme="win95"] .theme-card.active,
+html[data-theme="win95"] .scale-card.active {
+  border-color: #000080 !important;
+  background: #e6ebff !important;
+}
+
+/* Bundled local OpenDyslexic WOFF2 fonts (100% offline-ready, SIL OFL) */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../fonts/OpenDyslexic-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../fonts/OpenDyslexic-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../fonts/OpenDyslexic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('../fonts/OpenDyslexic-Bold-Italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
