@@ -1,4 +1,4 @@
-# ChordBook
+# unin
 
 A zero-dependency, offline-first, mobile-first Progressive Web App (PWA) for singer-songwriters — built with plain HTML, CSS, and ES modules (no build step required).
 
