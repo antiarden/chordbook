@@ -409,6 +409,230 @@ html[data-theme="win95"] .scale-card.active {
   background: #e6ebff !important;
 }
 
+/* ==================== UNICORN NOTEBOOK ==================== */
+
+html[data-theme="unicorn"],
+body[data-theme="unicorn"] {
+  color-scheme: light;
+  --bg: #fff6fc;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #fdf0ff;
+  --bg-elev-3: #f3e2ff;
+  --border: #d8b4fe;
+  --border-subtle: #efd9ff;
+  --text: #3b1d5e;
+  --text-muted: #7c4d9c;
+  --text-dim: #a078bd;
+  --chord: #c026d3;
+  --chord-soft: rgba(192, 38, 211, 0.14);
+  --accent: #c026d3;
+  --accent-ink: #ffffff;
+  --danger: #e11d48;
+  --danger-bg: rgba(225, 29, 72, 0.12);
+  --success: #0d9488;
+  --success-bg: rgba(13, 148, 136, 0.14);
+  --card-white: #ffffff;
+  --card-ink: #3b1d5e;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+html[data-theme="unicorn"] body {
+  background: linear-gradient(160deg, #ffeaf7 0%, #f1eaff 48%, #e6f7ff 100%) !important;
+  background-attachment: fixed !important;
+  color: #3b1d5e !important;
+}
+
+html[data-theme="unicorn"] .app-root,
+html[data-theme="unicorn"] .song-page,
+html[data-theme="unicorn"] .library-page {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      rgba(216, 180, 254, 0.24) 29px,
+      rgba(216, 180, 254, 0.24) 30px
+    ),
+    linear-gradient(180deg, #fff8fd 0%, #f7f0ff 55%, #f0faff 100%) !important;
+  color: #3b1d5e !important;
+}
+
+html[data-theme="unicorn"] .song-page {
+  border-left: 3px solid #f9a8d4;
+}
+
+html[data-theme="unicorn"] .top-bar {
+  background: linear-gradient(90deg, rgba(255, 232, 247, 0.96), rgba(242, 228, 255, 0.96), rgba(224, 245, 255, 0.96)) !important;
+  border-bottom: 1.5px solid #e9b8ff !important;
+}
+
+html[data-theme="unicorn"] .top-title-input {
+  color: #4c1d95 !important;
+}
+
+html[data-theme="unicorn"] .icon-btn {
+  color: #7c3aed !important;
+}
+
+html[data-theme="unicorn"] .chord-diary-wrap {
+  background: transparent !important;
+}
+
+html[data-theme="unicorn"] .chord-diary {
+  background: #ffffff !important;
+  border: 2px solid #f0abfc !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 18px rgba(192, 38, 211, 0.14) !important;
+}
+
+html[data-theme="unicorn"] .word-token .chord-slot,
+html[data-theme="unicorn"] .word-token .chord-btn,
+html[data-theme="unicorn"] .diatonic-card .name,
+html[data-theme="unicorn"] .chip.chord,
+html[data-theme="unicorn"] .tiny-chord-chip,
+html[data-theme="unicorn"] .tab-block-title {
+  color: #c026d3 !important;
+}
+
+html[data-theme="unicorn"] .tiny-chord-chip {
+  background: #fae8ff !important;
+  border: 1px solid #f0abfc !important;
+}
+
+html[data-theme="unicorn"] .play-mode-btn.active,
+html[data-theme="unicorn"] .edit-mode-pill.active,
+html[data-theme="unicorn"] .chip.active,
+html[data-theme="unicorn"] .folder-pill.active,
+html[data-theme="unicorn"] .status-tab.active,
+html[data-theme="unicorn"] .seg-tab.active,
+html[data-theme="unicorn"] .btn-primary,
+html[data-theme="unicorn"] .fab-new,
+html[data-theme="unicorn"] .brand-mark {
+  background: linear-gradient(135deg, #f472b6 0%, #a855f7 55%, #38bdf8 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 14px rgba(168, 85, 247, 0.28) !important;
+}
+
+html[data-theme="unicorn"] .btn-secondary,
+html[data-theme="unicorn"] .play-mode-btn,
+html[data-theme="unicorn"] .meta-pill,
+html[data-theme="unicorn"] .chip,
+html[data-theme="unicorn"] .folder-pill,
+html[data-theme="unicorn"] .status-tab,
+html[data-theme="unicorn"] .seg-tabs,
+html[data-theme="unicorn"] .edit-switch-group,
+html[data-theme="unicorn"] .status-tabs {
+  background: #fdf4ff !important;
+  color: #5b21b6 !important;
+  border-color: #e9d5ff !important;
+}
+
+html[data-theme="unicorn"] .bottom-bar {
+  background: linear-gradient(90deg, rgba(255, 232, 247, 0.96), rgba(242, 228, 255, 0.96), rgba(224, 245, 255, 0.96)) !important;
+  border-top: 2px solid #f0abfc !important;
+}
+
+html[data-theme="unicorn"] .bottom-btn {
+  color: #5b21b6 !important;
+}
+
+html[data-theme="unicorn"] .bottom-btn.active {
+  color: #c026d3 !important;
+}
+
+html[data-theme="unicorn"] .sheet,
+html[data-theme="unicorn"] .sheet-body {
+  background: #fff9fe !important;
+  color: #3b1d5e !important;
+  border-color: #e9b8ff !important;
+}
+
+html[data-theme="unicorn"] .sheet-header {
+  background: linear-gradient(90deg, #ffe6f7, #f0e4ff, #e2f5ff) !important;
+  border-bottom: 1.5px solid #e9b8ff !important;
+}
+
+html[data-theme="unicorn"] .tab-block,
+html[data-theme="unicorn"] .song-card,
+html[data-theme="unicorn"] .prog-card,
+html[data-theme="unicorn"] .menu-row,
+html[data-theme="unicorn"] .diatonic-card,
+html[data-theme="unicorn"] .rec-item,
+html[data-theme="unicorn"] .hist-item,
+html[data-theme="unicorn"] .picker-preview-row,
+html[data-theme="unicorn"] .muted-note,
+html[data-theme="unicorn"] .sheet-comment,
+html[data-theme="unicorn"] .diff-box,
+html[data-theme="unicorn"] .raw-textarea,
+html[data-theme="unicorn"] .text-input,
+html[data-theme="unicorn"] .text-area,
+html[data-theme="unicorn"] .library-search,
+html[data-theme="unicorn"] .fretboard-scroll,
+html[data-theme="unicorn"] .finder-match-card,
+html[data-theme="unicorn"] .scale-card,
+html[data-theme="unicorn"] .voicing-card,
+html[data-theme="unicorn"] .theme-card,
+html[data-theme="unicorn"] .sketch-pad-wrap,
+html[data-theme="unicorn"] .sketch-render-wrap,
+html[data-theme="unicorn"] .staff-editor-box {
+  background: #ffffff !important;
+  color: #3b1d5e !important;
+  border-color: #e9d5ff !important;
+  box-shadow: 0 3px 12px rgba(168, 85, 247, 0.08);
+}
+
+html[data-theme="unicorn"] .tab-block-head {
+  background: linear-gradient(90deg, #fce7f3, #f3e8ff, #e0f2fe) !important;
+  border-bottom: 1px solid #e9d5ff !important;
+}
+
+html[data-theme="unicorn"] .tab-pre {
+  color: #4c1d95 !important;
+}
+
+html[data-theme="unicorn"] .sheet-section span {
+  border-left-color: #ec4899 !important;
+  color: #7c3aed !important;
+}
+
+html[data-theme="unicorn"] .sketch-pad-guide-line {
+  background: rgba(168, 85, 247, 0.25) !important;
+}
+
+html[data-theme="unicorn"] .fret-cell {
+  border-bottom-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+html[data-theme="unicorn"] .theme-card.active,
+html[data-theme="unicorn"] .scale-card.active {
+  border-color: #c026d3 !important;
+  background: #fdf2ff !important;
+}
+
+html[data-theme="unicorn"] .mode-hint {
+  background: #fef0fa !important;
+  border-color: #f9a8d4 !important;
+  color: #86198f !important;
+}
+
+html[data-theme="unicorn"] .toast {
+  background: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="unicorn"] .diff-line.add { color: #0f766e !important; }
+html[data-theme="unicorn"] .diff-line.del { color: #be123c !important; }
+html[data-theme="unicorn"] .diff-line.same { color: #6b468c !important; }
+
+html[data-theme="unicorn"] .recorder-dock {
+  background: rgba(255, 244, 253, 0.96) !important;
+  border-color: #f0abfc !important;
+  color: #3b1d5e !important;
+}
+
 /* Bundled local OpenDyslexic WOFF2 fonts (100% offline-ready, SIL OFL) */
 @font-face {
   font-family: 'OpenDyslexic';
