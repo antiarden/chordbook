@@ -79,13 +79,28 @@ export async function deleteSong(songId) {
   });
 }
 
+export function recordingToBlob(rec) {
+  if (!rec) return null;
+  const mime = (rec.mimeType || 'audio/mp4').split(';')[0].trim();
+  if (rec.data instanceof ArrayBuffer) {
+    return new Blob([rec.data], { type: mime });
+  }
+  if (rec.data && ArrayBuffer.isView(rec.data)) {
+    return new Blob([rec.data], { type: mime });
+  }
+  if (rec.blob instanceof Blob) {
+    return new Blob([rec.blob], { type: mime });
+  }
+  return null;
+}
+
 export async function getAllRecordingsMeta() {
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_RECORDINGS, 'readonly');
     const req = tx.objectStore(STORE_RECORDINGS).getAll();
     req.onsuccess = () => {
-      const list = (req.result || []).map(({ blob, ...meta }) => meta);
+      const list = (req.result || []).map(({ blob, data, ...meta }) => meta);
       resolve(list);
     };
     req.onerror = () => reject(req.error);
@@ -109,10 +124,17 @@ export async function getRecordingsForSong(songId) {
 
 export async function putRecording(recording) {
   const db = await openDb();
+  // Store ArrayBuffer instead of raw Blob for 100% iOS Safari / Home Screen PWA reliability
+  let record = { ...recording };
+  if (!record.data && record.blob instanceof Blob) {
+    record.data = await record.blob.arrayBuffer();
+    delete record.blob;
+  }
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_RECORDINGS, 'readwrite');
-    const req = tx.objectStore(STORE_RECORDINGS).put(recording);
-    req.onsuccess = () => resolve(recording);
+    const req = tx.objectStore(STORE_RECORDINGS).put(record);
+    tx.oncomplete = () => resolve(record);
+    tx.onerror = () => reject(tx.error || req.error);
     req.onerror = () => reject(req.error);
   });
 }
